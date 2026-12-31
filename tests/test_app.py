@@ -5,12 +5,12 @@ import io
 import json
 import os
 import shutil
+import socket
 import sqlite3
 import tempfile
 import threading
 import unittest
 import zipfile
-from http.server import ThreadingHTTPServer
 from unittest import mock
 
 from test_books import ROOT, fields
@@ -27,7 +27,7 @@ class Local(unittest.TestCase):
         self.dir = tempfile.TemporaryDirectory()
         shutil.copy(os.path.join(ROOT, "config.json"), self.dir.name)
         self.app = app.App(root=self.dir.name, settings=Settings(self.dir.name), ask=lambda m, cfg, today, kind="": self.reading)
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), None)
+        self.server = app.Server(("127.0.0.1", 0), None)
         self.port = self.server.server_address[1]
         self.server.RequestHandlerClass = app.handler(self.app, self.port)
         threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
@@ -92,6 +92,11 @@ class Server(Local):
         self.assertEqual(self.ask("/api/backup", {}, headers={})[0], 403)
         self.assertEqual(self.ask("/api/backup", {}, headers={"X-Books": "1", "Host": "evil.example"})[0], 403)
         self.assertEqual(self.ask("/api/do_backup", {})[0], 400)
+
+    def test_many_files_asked_for_at_once(self):
+        with app.Server(("127.0.0.1", 0), None) as busy:  # it isn't taking connections yet
+            for _ in range(40):
+                self.addCleanup(socket.create_connection(busy.server_address, 2).close)
 
     def test_every_screen_answers(self):
         sale = self.sale()

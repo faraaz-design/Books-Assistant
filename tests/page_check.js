@@ -279,7 +279,7 @@ const EXPECTED = /status of 400/;  // the refusals these checks ask for
       const got = await run();
       if (JSON.stringify(got) !== JSON.stringify(want)) console.log(`${name}: ${JSON.stringify(got)}`);
       if (errors.length) console.log(`${name}: ${errors[0]}`);
-    } catch (e) { console.log(`${name}: ${e.message.split("\n")[0]}`); }
+    } catch (e) { console.log([`${name}: ${e.message.split("\n")[0]}`, ...errors.slice(0, 2), ...[...busy].map(r => "no answer yet: " + r.url())].join(" | ")); }
     await p.close();
   }
   await browser.close();

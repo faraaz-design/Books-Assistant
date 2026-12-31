@@ -986,12 +986,16 @@ def handler(app, port):
     return H
 
 
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = os.name != "nt"  # on Windows it would let two copies share one port
+    request_queue_size = 128  # the page asks for about 9 files at once; Windows refuses what doesn't fit in the usual 5, and the page stays blank
+
+
 def main():
     app = App(settings=Settings(ROOT))
     port = app.cfg["port"]
-    ThreadingHTTPServer.allow_reuse_address = os.name != "nt"  # on Windows it would let two copies share one port
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", port), handler(app, port))
+        server = Server(("127.0.0.1", port), handler(app, port))
     except OSError:
         print(f"The books are already open, or another program uses port {port}. Look at http://127.0.0.1:{port}")
         if "--open" in sys.argv:
