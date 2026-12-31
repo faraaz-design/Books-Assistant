@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Books</title>
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="app">
+  <nav class="side" aria-label="Main"></nav>
+  <main id="main" tabindex="-1"></main>
+  <aside class="desk" id="desk" aria-label="New entry">
+    <header class="desk-head"><h2>New entry</h2><button class="icon desk-close" id="desk-close" aria-label="Close"><svg><use href="#x"/></svg></button></header>
+    <div class="thread" id="thread" role="log" aria-live="polite" tabindex="0" aria-label="Entries being made"></div>
+    <form class="composer" id="composer">
+      <div class="field-box"><textarea id="say" rows="1" maxlength="500" aria-label="What happened" placeholder="What happened"></textarea>
+        <button class="send" id="send" aria-label="Send"><svg><use href="#arrow-up"/></svg></button></div>
+      <button type="button" class="link" id="form-menu" aria-haspopup="menu">Fill in a form instead</button>
+      <button type="button" class="link" id="scan-bill">Scan a bill</button>
+    </form>
+  </aside>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript>This page needs JavaScript, which runs only on this computer.</noscript>
+<script src="/page.js" type="module"></script>
+</body>
+</html>

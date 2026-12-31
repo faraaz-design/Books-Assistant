@@ -1,0 +1,212 @@
+receipt|Bashir paid me 5000
+receipt|bashir ne 5000 diye
+receipt|bashir se 5000 mile
+receipt|Received 12000 from Gulzar Traders
+receipt|got 2500 from nazir ahmad
+receipt|5k received from Wani Stores
+receipt|Farooq gave me 3000 cash
+receipt|Farooq gave us 3000 yesterday
+receipt|humko Altaf ne 7000 diye
+receipt|mujhe Sajad se 4500 mile
+receipt|Altaf ne humko 1.5 lakh diye
+receipt|Insurance company paid us 18000 claim
+receipt|National Insurance se 25000 claim mila
+receipt|10000 aaya Mushtaq se
+receipt|Mushtaq ka payment aa gaya 10000
+receipt|Shabir cleared his balance 6500
+receipt|Shabir ne udhaar chukaya 6500
+receipt|payment received 8000 Imtiyaz gpay
+receipt|Imtiyaz sent 8000 on phonepe
+receipt|upi se 3200 aaye Tariq bhat ke
+receipt|Tariq has paid 3200
+receipt|we were paid 15000 by Dar Enterprises
+receipt|I was given 2000 by Rashid
+receipt|advance 5000 mila Javid se
+receipt|Javid gave 5000 advance for sofa
+receipt|took 5000 advance from Javid
+receipt|refund of 1200 received from Ambica Steels
+receipt|Ambica Steels refunded me 1200
+receipt|supplier ne 1200 wapas kiye
+receipt|Cash 4000 collected from Hilal
+receipt|hilal se 4000 vasool kiya
+receipt|recieved 9000 frm Kashmir Sale House
+receipt|Kashmir Sale House ne 9000 bheje
+receipt|Cash Bazaar paid 5500 to us
+receipt|Bank Colony Store ne 2200 jama kiye
+receipt|paanch hazaar mile Yousuf se
+receipt|Yousuf ne paanch hazaar rupay diye aaj
+receipt|hume 6000 mil gaye Lone Traders se
+receipt|Lone traders transferred 60000 to our account
+receipt|1.5 lakh credited by Mir Constructions
+receipt|kal Mir Constructions ne 1.5 lakh transfer kiya
+receipt|maine Rashid se 2000 liye
+receipt|collected 700 from riyaz
+receipt|Riyaz returned my 700
+payment|Paid 5000 to Bashir
+payment|bashir ko 5000 diye
+payment|maine bashir ko 5000 diya
+payment|I gave 3000 to Farooq
+payment|we paid Gulzar Traders 12000
+payment|humne Gulzar Traders ko 12000 diye
+payment|sent 8000 to Imtiyaz on gpay
+payment|Imtiyaz ko 8000 bheje phonepe se
+payment|gave Nazir 2500
+payment|gave 2500 cash to nazir
+payment|transferred 1.5 lakh to Ambica Steels
+payment|Ambica Steels ko 1.5 lakh transfer kiya
+payment|Ambica steels paid 40000 by us
+payment|5k paid to Wani Stores
+payment|10000 paid to Kashmir Sale House yesterday
+payment|Bank Colony Store ko 2200 de diye
+payment|advance 5000 diya supplier Khan ko
+payment|gave advance of 5000 to Khan Timber
+payment|Khan Timber ka udhaar chukaya 9000
+payment|cleared Khan Timber balance 9000
+payment|refunded 800 to customer Hilal
+payment|hilal ko 800 refund kiya
+payment|hilal ko 800 wapas diye
+payment|returned 2000 to Rashid that i had borrowed
+payment|paanch hazaar Yousuf ko diye
+payment|Yousuf took 5000 from me
+payment|Yousuf took 5000 cash
+payment|Yousuf ne mujhse 5000 liye
+payment|Yousuf ne 5000 le liye
+payment|Riyaz was paid 700
+payment|Riyaz was given 700 by me
+payment|payment done to Lone Traders 6000
+payment|Lone Traders ko payment kiya 6000
+payment|pay 6000 to lone traders
+payment|cheque of 20000 given to Dar Enterprises
+payment|Dar Enterprises ko cheque diya 20000
+payment|New India Insurance Agency ko 4000 diye
+payment|lent 1000 to Altaf
+payment|Altaf ko udhaar diya 1000 rupay
+payment|owner ne 5000 liye ghar ke liye
+sale|Sold 2 chairs to Bashir for 4000
+sale|sold 5 bags cement to Farooq
+sale|5 bag cement becha Farooq ko 2100
+sale|Farooq ko 5 bag cement diye
+sale|Farooq ko 5 bag cement 2100 ka diya
+sale|gave 3 blankets to Hotel Shah
+sale|Hotel Shah bought 3 blankets 4500
+sale|Hotel Shah ne 3 kambal kharide 4500 ke
+sale|Hotel Shah took 3 blankets on credit
+sale|Hotel Shah ne 3 kambal liye udhaar
+sale|Nazir bought a table from me for 3500
+sale|Nazir ne mujhse table kharida 3500
+sale|maine Nazir ko table becha 3500
+sale|humne 10 plate bechi Wani ko
+sale|sale of 2 fans to Wani 3000
+sale|cash sale 1500
+sale|aaj ki sale 12500
+sale|todays sale 12500
+sale|counter sale 8k yesterday
+sale|billed Mir Constructions 1.5 lakh for tiles
+sale|made invoice for Mir Constructions 45000 tiles
+sale|Dar Enterprises was sold 20 pipes
+sale|20 pipes were sold to Dar Enterprises 6000
+sale|supplied 20 pipes to Dar Enterprises
+sale|delivered 4 mattress to Imtiyaz 16000
+sale|Imtiyaz ko 4 gadde bheje 16000
+sale|sell 2 kg almond to Tariq 1800
+sale|2 kg badam Tariq ko 1800 mein diya
+sale|Tariq ne humse 2 kg badam liya 1800
+sale|Tariq ne 2 kg badam liya
+sale|saffron 10 gram bik gaya 3000
+sale|sld 3 shawls to Rukhsana 9000
+sale|rukhsana ne shawl li 3000 ki
+sale|goods worth 7000 given to Lone Traders
+sale|Lone Traders ko 7000 ka maal diya
+purchase|Bought 50 bags cement from Ambica Steels 19000
+purchase|ambica se 50 bag cement kharida 19000
+purchase|purchased 10 chairs from Khan Timber
+purchase|purchase from Khan Timber 15000
+purchase|Khan Timber se 15000 ka maal liya
+purchase|Khan timber sold me 10 chairs for 15000
+purchase|Khan Timber ne humko 10 chair bechi
+purchase|Khan timber ne 10 chairs bheji 15000
+purchase|Khan timber delivered 10 chairs to us
+purchase|10 chairs received from Khan Timber
+purchase|10 chairs aaye Khan Timber se
+purchase|took 10 chairs from Khan Timber on credit
+purchase|Khan timber gave us 10 chairs worth 15000
+purchase|maal aaya Delhi se 60000 ka
+purchase|maine 5 kg walnut khareeda Ghulam se 4000
+purchase|bougt 5 kg walnuts frm Ghulam 4000
+purchase|we took delivery of 100 tiles from Kajaria 8000
+purchase|got 100 tiles from Kajaria
+purchase|Kajaria se 100 tiles mangwaye 8000
+purchase|Kajaria billed us 8000 for tiles
+purchase|Kajaria ka bill aaya 8000 tiles
+purchase|stock kharida 25000
+purchase|bought a printer for shop 9000
+purchase|Kashmir Sale House se 12 shirts li 6000
+purchase|Cash and Carry se 5 carton biscuit liye 2200
+expense|shop rent 8000
+expense|paid rent 8000
+expense|dukan ka kiraya diya 8000
+expense|chai 120
+expense|tea and samosa 150
+expense|petrol 500
+expense|diesel dalwaya 1500 gadi mein
+expense|paid electricity bill 2300
+expense|bijli ka bill bhara 2300
+expense|mobile recharge 299
+expense|gave salary 9000 to Aijaz
+expense|Aijaz ko tankhwah di 9000
+expense|labour ko mazdoori di 600
+expense|paid 600 wages to labour
+expense|transport charges 1200
+expense|gaadi ka bhada 1200 diya
+expense|paid insurance premium 6400
+expense|dukan ka insurance bhara 6400
+expense|bank charges 118
+expense|paid ca fees 3000
+expense|repair of shutter 750 paid
+expense|safai wale ko 200 diye
+|Bashir 5000
+|5000 cash
+|Hilal ka hisaab 4000
+|paid 3000
+|Nazir payment 2500
+|returned 2 chairs Bashir
+|cash 5000 bank
+|Altaf 1000 udhaar
+payment|paid 5000 to Rashid, he gave me the bill
+payment|paid 5000 to Rashid for goods he sent us
+payment|paid Dar Traders 5000 for the maal they supplied us
+receipt|received 5000 cash from Rashid, he took it from me last month
+receipt|Rashid ne 5000 cash wapas diye jo humse liye the
+receipt|Rashid se 5000 mile jo humse liye the
+|Rashid ne humse liye hue 5000 wapas diye
+payment|hume Dar Traders ko 5000 cash bheje
+sale|hum ne 5 bag cement Rashid ke liye bheja @400
+sale|hum ne Rashid ke liye 5 bag cement nikala @400
+sale|Rashid took 5 bags cement from the shop @400
+sale|Raj Medicos took 200 strips paracetamol from our shop, rate 14.50
+|Rashid gave us 2000 for 5 bags cement
+|Rashid paid us 2000 for 5 bags cement
+|Rashid ne hume 5 bag cement ke 2000 diye
+|received 2000 from Rashid for 5 bags cement
+|Dar took 2000 from us for 5 bags cement
+|Rashid ne hum ko 5 bag cement wapas diye @400
+|Rashid returned 5 bags to us @400
+sale|sold 5 bags cement to Rashid @400, he paid us 1000
+sale|sold 5 bags cement to Rashid @400 he gave me 1000 cash
+sale|Rashid ko 5 bag cement becha @400, usne hume 1000 diye
+purchase|bought 5 bags cement from Dar @400, delivered to us today
+payment|Sham ko 5000 diye
+payment|Radhe Sham ko 5000 cash diye
+payment|shaam ko Rashid ko 5000 diye
+expense|bijli ka bill 2340 aaya
+expense|is mahine bijli ka bill 2340 ka aaya
+expense|diesel 1100 ka aaya
+expense|staff ki chai aur samosa 180 ka aaya
+receipt|kiraya 5000 aaya Rashid se
+|Rashid ne 5000 nahi diye
+|Rashid has not paid 5000
+|Rashid will pay 5000 tomorrow
+payment|Rashid ko maal ke 5000 diye
+sale|sale to Kashmir House 5 bags cement @400
+payment|paid Rashid 5000 and got the bill
+expense|Rent 5000 diya hum ne
