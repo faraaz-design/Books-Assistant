@@ -69,7 +69,7 @@ jobs:
           with open(log, "wb") as out:
               app = subprocess.Popen(line, stdin=subprocess.DEVNULL, stdout=out, stderr=out)
           state = ""
-          for _ in range(60):
+          for _ in range(30):
               try:
                   state = get("/api/state")
                   break
@@ -80,14 +80,38 @@ jobs:
           if state:
               second = subprocess.run(line, stdin=subprocess.DEVNULL, capture_output=True, timeout=60).stdout.decode(errors="replace")
               checks["second copy refused"] = "already open" in second
+          clues = ""
+          if not all(checks.values()):  # what is it waiting for?
+              def tell(name, command, **more):
+                  global clues
+                  try:
+                      r = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=40, **more)
+                      clues += f"--- {name}: code {r.returncode}\n" + (r.stdout + r.stderr).decode(errors="replace").strip()[-1500:] + "\n"
+                  except subprocess.TimeoutExpired as e:
+                      clues += f"--- {name}: STUCK\n" + ((e.stdout or b"") + (e.stderr or b"")).decode(errors="replace")[-1500:] + "\n"
+              clues += f"start.bat has ended with code {app.poll()}\n"
+              tell("running", ["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.Name -match '^(cmd|python|ollama|find|choice|more)' } | ForEach-Object { \"$($_.ProcessId) from $($_.ParentProcessId): $($_.CommandLine)\" }"])
+              tell("where", "where python ollama find choice")
+              tell("python check", 'cmd /c python -c "import sys; print(sys.version_info)"', cwd=folder)
+              tell("model check", 'cmd /c "ollama list 2>nul | find "qwen3.5:0.8b""', cwd=folder)
+              with open(os.path.join(folder, "start.bat"), newline="") as f:
+                  text = f.read()
+              with open(os.path.join(folder, "loud.bat"), "w", newline="") as f:
+                  f.write(text.replace("@echo off", "@echo on"))
+              with open(log + "2", "wb") as out:
+                  loud = subprocess.Popen('cmd /c loud.bat', cwd=folder, stdin=subprocess.DEVNULL, stdout=out, stderr=out)
+              time.sleep(25)
+              subprocess.run(["taskkill", "/T", "/F", "/PID", str(loud.pid)], capture_output=True)
+              with open(log + "2", encoding="utf-8", errors="replace") as f:
+                  clues += "--- step by step\n" + f.read()[-2500:]
           subprocess.run(["taskkill", "/T", "/F", "/PID", str(app.pid)], capture_output=True)
           with open(log, encoding="utf-8", errors="replace") as f:
               said = f.read()
-          print(checks, "\n" + said)
+          print(checks, "\n" + said, "\n" + clues)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write(f"### start.bat: {'works' if all(checks.values()) else 'FAILED'}\n" + ", ".join(f"{k}: {'yes' if v else 'NO'}" for k, v in checks.items()) + "\n")
               if not all(checks.values()):
-                  f.write(f"```\n{said[-1500:]}\n```\n")
+                  f.write(f"```\n{said[-1500:]}\n{clues}\n```\n")
           sys.exit(not all(checks.values()))
 
       - name: Read a photo of a made-up bill
