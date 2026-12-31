@@ -1,0 +1,138 @@
+# Tries the app on a real Windows computer lent by GitHub. Start it by hand: Actions, Windows test, Run workflow.
+name: Windows test
+on:
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/windows.yml]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Browser for the page test
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install chromium
+
+      - name: All tests
+        if: ${{ !cancelled() }}
+        shell: python
+        run: |
+          import glob, os, platform, re, subprocess, sys
+          from concurrent.futures import ThreadPoolExecutor
+
+          def one(name):
+              r = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-p", name], stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", errors="replace")
+              ran = re.search(r"Ran (\d+) test", r.stderr)
+              skipped = re.search(r"skipped=(\d+)", r.stderr)
+              return name, r.returncode, int(ran[1]) if ran else 0, int(skipped[1]) if skipped else 0, r.stderr
+
+          names = sorted(os.path.basename(p) for p in glob.glob("tests/test_*.py"))
+          with ThreadPoolExecutor(3) as pool:
+              done = list(pool.map(one, [n for n in names if n != "test_page.py"]))
+          done.append(one("test_page.py"))  # alone, because it watches the clock
+          bad = [d for d in done if d[1]]
+          for name, code, ran, skipped, text in done:
+              print(name, "FAILED" if code else "ok", ran, "tests,", skipped, "skipped")
+          for d in bad:
+              print("\n=====", d[0], "\n" + d[4][-6000:])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"### Tests: {'FAILED' if bad else 'all passed'}\n{platform.platform()}, Python {platform.python_version()}. {sum(d[2] for d in done)} tests, {sum(d[3] for d in done)} skipped"
+                      f" ({', '.join(d[0] for d in done if d[3]) or 'none'}).\n\n")
+              for d in bad:
+                  f.write(f"**{d[0]}**\n```\n{d[4][-1500:]}\n```\n")
+          sys.exit(bool(bad))
+
+      - name: Start it with start.bat
+        if: ${{ !cancelled() }}
+        shell: python
+        run: |
+          import os, shutil, subprocess, sys, time, urllib.request
+          folder = os.path.join(os.environ["RUNNER_TEMP"], "My Books & Co")
+          shutil.copytree(".", folder, ignore=shutil.ignore_patterns(".git", "node_modules"))
+          log = os.path.join(os.environ["RUNNER_TEMP"], "start.txt")
+          line = f'cmd /c ""{os.path.join(folder, "start.bat")}" "'  # what a double-click runs
+
+          def get(path):
+              with urllib.request.urlopen("http://127.0.0.1:8010" + path, timeout=5) as r:
+                  return r.read().decode()
+
+          with open(log, "wb") as out:
+              app = subprocess.Popen(line, stdin=subprocess.DEVNULL, stdout=out, stderr=out)
+          state = ""
+          for _ in range(60):
+              try:
+                  state = get("/api/state")
+                  break
+              except OSError:
+                  time.sleep(1)
+          checks = {"opens": "AI TEST" in state, "page": bool(state) and "<html" in get("/"), "books made": os.path.isfile(os.path.join(folder, "data", "ai-test.db")),
+                    "backup made": bool(os.path.isdir(os.path.join(folder, "backups")) and os.listdir(os.path.join(folder, "backups")))}
+          if state:
+              second = subprocess.run(line, stdin=subprocess.DEVNULL, capture_output=True, timeout=60).stdout.decode(errors="replace")
+              checks["second copy refused"] = "already open" in second
+          subprocess.run(["taskkill", "/T", "/F", "/PID", str(app.pid)], capture_output=True)
+          with open(log, encoding="utf-8", errors="replace") as f:
+              said = f.read()
+          print(checks, "\n" + said)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"### start.bat: {'works' if all(checks.values()) else 'FAILED'}\n" + ", ".join(f"{k}: {'yes' if v else 'NO'}" for k, v in checks.items()) + "\n")
+              if not all(checks.values()):
+                  f.write(f"```\n{said[-1500:]}\n```\n")
+          sys.exit(not all(checks.values()))
+
+      - name: Read a photo of a made-up bill
+        if: ${{ !cancelled() }}
+        shell: python
+        run: |
+          import json, os, subprocess, sys
+          sys.path.insert(0, os.getcwd())
+          import bill, scan
+          TEXT = [(700, 90, 60, "TAX INVOICE"), (120, 220, 52, "Delhi Pipes"), (120, 300, 36, "Karol Bagh, Delhi 110005"), (120, 360, 36, "GSTIN: 07ABCDE1234F1Z2"),
+                  (1150, 300, 36, "Invoice No: DP/27"), (1150, 360, 36, "Date: 05/12/2026"), (120, 480, 36, "Bill to: AI TEST, Srinagar"), (120, 540, 36, "GSTIN: 01AAAAA0000A1ZG"),
+                  *[(x, 680, 36, t) for x, t in ((120, "Description"), (800, "HSN"), (1000, "Qty"), (1180, "Rate"), (1380, "GST %"), (1600, "Amount"))],
+                  *[(x, 760, 36, t) for x, t in ((120, "PVC pipe"), (800, "3917"), (1000, "10 Nos"), (1180, "100.00"), (1380, "18%"), (1600, "1000.00"))],
+                  *[(x, 830, 36, t) for x, t in ((120, "Brass tap"), (800, "8481"), (1000, "4 Nos"), (1180, "250.00"), (1380, "18%"), (1600, "1000.00"))],
+                  (1180, 980, 36, "Taxable value"), (1600, 980, 36, "2000.00"), (1180, 1050, 36, "IGST 18%"), (1600, 1050, 36, "360.00"), (1180, 1140, 42, "Grand Total"), (1600, 1140, 42, "2360.00")]
+          temp = os.environ["RUNNER_TEMP"]
+          photo, words, draw = (os.path.join(temp, n) for n in ("bill.jpg", "bill.json", "draw.ps1"))
+          with open(words, "w") as f:
+              json.dump([dict(zip(("x", "y", "size", "text"), t)) for t in TEXT], f)
+          with open(draw, "w") as f:
+              f.write("""param($words, $photo)
+          Add-Type -AssemblyName System.Drawing
+          $b = New-Object System.Drawing.Bitmap 1900, 1400
+          $g = [System.Drawing.Graphics]::FromImage($b)
+          $g.Clear([System.Drawing.Color]::FromArgb(244, 242, 236))
+          $g.TextRenderingHint = 'AntiAlias'
+          foreach ($t in (Get-Content $words -Raw | ConvertFrom-Json)) {
+              $font = New-Object System.Drawing.Font 'Arial', ([single]$t.size), ([System.Drawing.FontStyle]::Regular), ([System.Drawing.GraphicsUnit]::Pixel)
+              $g.DrawString($t.text, $font, [System.Drawing.Brushes]::Black, [single]$t.x, [single]$t.y)
+          }
+          $b.Save($photo, [System.Drawing.Imaging.ImageFormat]::Jpeg)
+          """)
+          subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", draw, words, photo], check=True)
+          got = scan.run(photo, temp)
+          wrong, blank, note = [], [], got.get("error", "")
+          if not note:
+              read = bill.read(got["pages"], "01AAAAA0000A1ZG")
+              want = {"vendor": "Delhi Pipes", "vendor_gstin": "07ABCDE1234F1Z2", "bill_no": "DP/27", "date": "2026-12-05", "taxable": "2000.00", "total": "2360.00"}
+              wrong = [f"{k}: {read[k]!r}, not {v!r}" for k, v in want.items() if read[k] not in (v, "")]
+              blank = [k for k in want if not read[k]]
+              items = [[i["name"], i["hsn"], i["qty"], i["rate"], i["amount"]] for i in read["items"]]
+              if items != [["PVC pipe", "3917", "10", "18", "1000.00"], ["Brass tap", "8481", "4", "18", "1000.00"]]:
+                  wrong.append(f"items: {items}")
+              print(json.dumps(got["pages"][0]["words"]), "\n", json.dumps(read, indent=1))
+          print(note, wrong, blank)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+              f.write(f"### Photo of a bill: {'NOT READ' if note else 'read, with mistakes' if wrong else 'read correctly'}\n{note or '; '.join(wrong)}\nLeft blank for the user: {', '.join(blank) or 'nothing'}\n")
+          sys.exit(bool(note or wrong))
