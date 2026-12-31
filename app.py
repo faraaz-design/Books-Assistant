@@ -924,7 +924,10 @@ def handler(app, port):
                 out = 400, {"error": plain(e)}
             if out[0] >= 400 and not self.path.startswith("/api/"):  # opened as a page of its own
                 out = out[0], out[1]["error"], "text/plain"
-            self.reply(*out)
+            try:
+                self.reply(*out)
+            except ConnectionError:
+                pass  # the page was closed or opened again before its answer was ready
 
         def do_GET(self):
             if self.headers.get("Host") not in hosts:  # stops another website reaching the books through DNS tricks

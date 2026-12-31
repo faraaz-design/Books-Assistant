@@ -6,6 +6,12 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+where ollama >nul 2>nul
+if errorlevel 1 (
+  echo Ollama is not on this computer, so the chat cannot read messages yet. The forms work without it.
+  echo To use the chat, install it from ollama.com and start this again.
+  goto open
+)
 rem shortcut: if you choose another model in Settings, change its name here too
 ollama list 2>nul | find "qwen3.5:0.8b" >nul
 if errorlevel 1 (
@@ -13,5 +19,6 @@ if errorlevel 1 (
   choice /m "Download it now, about 1 GB"
   if not errorlevel 2 ollama pull qwen3.5:0.8b
 )
+:open
 python app.py --open
 pause

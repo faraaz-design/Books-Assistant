@@ -1,8 +1,9 @@
 // Run by test_page.py: node page_check.js <port> <id of a sale that was returned> [part of a name]. Prints one line for each check that fails.
 const { chromium } = require("playwright");
 const [port, sale, only = ""] = process.argv.slice(2);
-let p, busy = 0;
-const settle = async () => { for (let i = 0, quiet = 0; i < 80 && quiet < 3; i++) { await p.waitForTimeout(60); quiet = busy > 0 ? 0 : quiet + 1; } };  // until nothing is being asked for a while
+let p;
+const busy = new Set();  // requests on their way
+const settle = async () => { for (let i = 0, quiet = 0; i < 80 && quiet < 3; i++) { await p.waitForTimeout(60); quiet = busy.size ? 0 : quiet + 1; } };  // until nothing is being asked for a while
 const at = async s => { await p.evaluate(x => { location.hash = "#/" + x; }, s); await settle(); };
 const focus = () => p.evaluate(() => { const a = document.activeElement; return a.getAttribute("aria-label") || a.name || a.id || (a.tagName === "BUTTON" ? a.textContent : a.tagName); });
 const press = async (sel, key = "Enter") => { await p.focus(sel); await p.keyboard.press(key); await settle(); };
@@ -234,7 +235,10 @@ const CHECKS = {
     await at("staff");
     await at("scan");
     seen.push(await p.inputValue("main [name=bill_no]"));  // what was typed is still there
+    const before = await p.locator("#thread .slip").count();
     await click("main .btn.main");
+    const refused = await (await p.waitForFunction(n => document.querySelector("main form .err")?.textContent || document.querySelectorAll("#thread .slip").length > n, before, { timeout: 20000 })).jsonValue();
+    if (refused !== true) return refused;
     for (let i = 0; i < 9 && await p.locator("#thread .slip:last-child form .btn.main").count(); i++) await click("#thread .slip:last-child form .btn.main");
     const total = await p.textContent("#thread .slip:last-child .total");
     await click("#thread .slip:last-child .btn:has-text('Cancel')");
@@ -262,10 +266,10 @@ const EXPECTED = /status of 400/;  // the refusals these checks ask for
   for (const [name, [run, want]] of Object.entries(CHECKS).filter(c => c[0].includes(only))) {
     p = await browser.newPage({ viewport: { width: 1536, height: 729 } });
     p.setDefaultTimeout(4000);
-    busy = 0;
-    p.on("domcontentloaded", () => { busy = 0; });  // a reload drops what was on its way
-    p.on("request", () => busy++);
-    for (const e of ["requestfinished", "requestfailed"]) p.on(e, () => busy--);
+    busy.clear();
+    p.on("domcontentloaded", () => busy.clear());  // a reload drops what was on its way
+    p.on("request", r => busy.add(r));
+    for (const e of ["requestfinished", "requestfailed"]) p.on(e, r => busy.delete(r));
     const errors = [];
     p.on("pageerror", e => errors.push(e.message));
     p.on("console", m => m.type() === "error" && !EXPECTED.test(m.text()) && errors.push(m.text()));
