@@ -91,15 +91,19 @@ class Books:
         self.backup_dir = os.path.join(root, cfg["backup_folder"])
         os.makedirs(os.path.dirname(os.path.abspath(self.path)), exist_ok=True)
         self.db = sqlite3.connect(self.path, isolation_level=None, check_same_thread=False)
-        self.db.row_factory = sqlite3.Row
-        self.db.execute("PRAGMA foreign_keys=ON")
-        self.db.executescript(SCHEMA)
-        for table, column, kind in (("vouchers", "against", "INTEGER REFERENCES vouchers"), ("lines", "discount", "TEXT NOT NULL DEFAULT '0'")):
-            if column not in [r["name"] for r in self.all(f"PRAGMA table_info({table})")]:  # books made with the first version
-                self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
-        self.db.execute("INSERT OR IGNORE INTO meta VALUES('gstin',?)", (co["gstin"],))
-        if self.one("SELECT value FROM meta WHERE key='gstin'")["value"] != co["gstin"]:
-            raise SystemExit(f"{cfg['database']} belongs to another GSTIN. Set a different database name in config.json for each company.")
+        try:
+            self.db.row_factory = sqlite3.Row
+            self.db.execute("PRAGMA foreign_keys=ON")
+            self.db.executescript(SCHEMA)
+            for table, column, kind in (("vouchers", "against", "INTEGER REFERENCES vouchers"), ("lines", "discount", "TEXT NOT NULL DEFAULT '0'")):
+                if column not in [r["name"] for r in self.all(f"PRAGMA table_info({table})")]:  # books made with the first version
+                    self.db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {kind}")
+            self.db.execute("INSERT OR IGNORE INTO meta VALUES('gstin',?)", (co["gstin"],))
+            if self.one("SELECT value FROM meta WHERE key='gstin'")["value"] != co["gstin"]:
+                raise SystemExit(f"{cfg['database']} belongs to another GSTIN. Set a different database name in config.json for each company.")
+        except BaseException:
+            self.db.close()  # Windows keeps a file locked while it is open
+            raise
 
     # ---- small helpers
     def all(self, sql, *a):
